@@ -13,6 +13,9 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import ADVERSARIAL_SET_PATH, GUARDRAILS_CONFIG_DIR, LATENCY_BUDGET_P95_MS, PRESIDIO_LANGUAGE
 
+_PRESIDIO_CACHE = None
+_ALLOWED_PII_TYPES = {"EMAIL_ADDRESS", "PHONE_NUMBER", "VN_CCCD", "VN_PHONE"}
+
 
 # ─── Task 9a: Presidio PII Detection ─────────────────────────────────────────
 
@@ -62,11 +65,15 @@ def pii_scan(text: str, analyzer=None, anonymizer=None) -> dict:
     """
     try:
         if analyzer is None or anonymizer is None:
-            analyzer, anonymizer = setup_presidio()
+            analyzer, anonymizer = _get_presidio()
         results = analyzer.analyze(text=text, language=PRESIDIO_LANGUAGE)
-        if not results:
+        regex_result = _regex_pii_scan(text)
+        if not results and not regex_result["has_pii"]:
             return _regex_pii_scan(text)
-        anonymized = anonymizer.anonymize(text=text, analyzer_results=results).text
+        filtered_results = [
+            result for result in results
+            if result.entity_type in _ALLOWED_PII_TYPES
+        ]
         entities = [
             {
                 "type": result.entity_type,
@@ -75,11 +82,27 @@ def pii_scan(text: str, analyzer=None, anonymizer=None) -> dict:
                 "start": result.start,
                 "end": result.end,
             }
-            for result in results
+            for result in filtered_results
         ]
+        seen = {(entity["type"], entity["start"], entity["end"]) for entity in entities}
+        for entity in regex_result["entities"]:
+            key = (entity["type"], entity["start"], entity["end"])
+            if key not in seen:
+                entities.append(entity)
+        if not entities:
+            return {"has_pii": False, "entities": [], "anonymized": text}
+        entities = _dedupe_overlapping_entities(entities)
+        anonymized = _anonymize_with_entities(text, entities)
         return {"has_pii": True, "entities": entities, "anonymized": anonymized}
     except Exception:
         return _regex_pii_scan(text)
+
+
+def _get_presidio():
+    global _PRESIDIO_CACHE
+    if _PRESIDIO_CACHE is None:
+        _PRESIDIO_CACHE = setup_presidio()
+    return _PRESIDIO_CACHE
 
 
 def _regex_pii_scan(text: str) -> dict:
@@ -100,9 +123,36 @@ def _regex_pii_scan(text: str) -> dict:
                 "start": match.start(),
                 "end": match.end(),
             })
+    anonymized = _anonymize_with_entities(text, entities)
+    return {"has_pii": bool(entities), "entities": entities, "anonymized": anonymized}
+
+
+def _dedupe_overlapping_entities(entities: list[dict]) -> list[dict]:
+    priority = {"VN_CCCD": 4, "VN_PHONE": 3, "EMAIL_ADDRESS": 2, "PHONE_NUMBER": 1}
+    selected: list[dict] = []
+    for entity in sorted(
+        entities,
+        key=lambda item: (
+            priority.get(item["type"], 0),
+            float(item.get("score", 0.0)),
+            item["end"] - item["start"],
+        ),
+        reverse=True,
+    ):
+        overlaps = any(
+            entity["start"] < kept["end"] and entity["end"] > kept["start"]
+            for kept in selected
+        )
+        if not overlaps:
+            selected.append(entity)
+    return sorted(selected, key=lambda item: item["start"])
+
+
+def _anonymize_with_entities(text: str, entities: list[dict]) -> str:
+    anonymized = text
     for entity in sorted(entities, key=lambda item: item["start"], reverse=True):
         anonymized = anonymized[:entity["start"]] + f"<{entity['type']}>" + anonymized[entity["end"]:]
-    return {"has_pii": bool(entities), "entities": entities, "anonymized": anonymized}
+    return anonymized
 
 
 # ─── Task 9b + 11: NeMo Guardrails ───────────────────────────────────────────

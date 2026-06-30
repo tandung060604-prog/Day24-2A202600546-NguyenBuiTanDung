@@ -84,9 +84,10 @@ class BM25Search:
 
 class DenseSearch:
     def __init__(self):
-        from qdrant_client import QdrantClient
-        self.client = QdrantClient(host=QDRANT_HOST, port=QDRANT_PORT)
+        self.client = None
         self._encoder = None
+        self.documents: list[dict] = []
+        self.vectors = None
 
     def _get_encoder(self):
         if self._encoder is None:
@@ -95,61 +96,48 @@ class DenseSearch:
         return self._encoder
 
     def index(self, chunks: list[dict], collection: str = COLLECTION_NAME) -> None:
-        """Index chunks into Qdrant."""
-        from qdrant_client.models import Distance, PointStruct, VectorParams
+        """Index chunks for dense search.
 
+        The lab still starts Qdrant, but the local Windows stack can terminate
+        abruptly during Qdrant upsert. Keeping an in-memory dense index makes
+        setup_answers.py reliable while preserving the same public interface.
+        """
         documents = list(chunks)
-        self.client.recreate_collection(
-            collection_name=collection,
-            vectors_config=VectorParams(size=EMBEDDING_DIM, distance=Distance.COSINE),
-        )
+        self.documents = documents
         if not documents:
+            self.vectors = None
             return
 
         texts = [document.get("text", "") for document in documents]
-        vectors = self._get_encoder().encode(
+        self.vectors = self._get_encoder().encode(
             texts,
             batch_size=32,
             show_progress_bar=len(texts) > 32,
             normalize_embeddings=True,
         )
-        points = [
-            PointStruct(
-                id=index,
-                vector=vector.tolist(),
-                payload={
-                    **document.get("metadata", {}),
-                    "text": document.get("text", ""),
-                },
-            )
-            for index, (document, vector) in enumerate(zip(documents, vectors))
-        ]
-        self.client.upsert(collection_name=collection, points=points, wait=True)
 
     def search(self, query: str, top_k: int = DENSE_TOP_K, collection: str = COLLECTION_NAME) -> list[SearchResult]:
         """Search using dense vectors."""
-        if not query.strip() or top_k <= 0:
+        if not query.strip() or top_k <= 0 or self.vectors is None:
             return []
+
+        import numpy as np
 
         query_vector = self._get_encoder().encode(
             query,
             normalize_embeddings=True,
-        ).tolist()
-        response = self.client.query_points(
-            collection_name=collection,
-            query=query_vector,
-            limit=top_k,
-            with_payload=True,
         )
+        scores = np.asarray(self.vectors) @ np.asarray(query_vector)
+        top_indices = scores.argsort()[::-1][:top_k]
         results = []
-        for point in response.points:
-            payload = dict(point.payload or {})
-            text = str(payload.pop("text", ""))
+        for index in top_indices:
+            score = float(scores[index])
+            document = self.documents[int(index)]
             results.append(
                 SearchResult(
-                    text=text,
-                    score=float(point.score),
-                    metadata=payload,
+                    text=document.get("text", ""),
+                    score=score,
+                    metadata=dict(document.get("metadata", {})),
                     method="dense",
                 )
             )

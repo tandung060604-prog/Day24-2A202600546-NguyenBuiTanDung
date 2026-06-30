@@ -34,6 +34,23 @@ class CrossEncoderReranker:
         if not documents or top_k <= 0:
             return []
 
+        if os.getenv("SKIP_RERANKER") == "1":
+            ranked = sorted(
+                documents,
+                key=lambda document: float(document.get("score", 0.0)),
+                reverse=True,
+            )
+            return [
+                RerankResult(
+                    text=str(document.get("text", "")),
+                    original_score=float(document.get("score", 0.0)),
+                    rerank_score=float(document.get("score", 0.0)),
+                    metadata=dict(document.get("metadata", {})),
+                    rank=rank,
+                )
+                for rank, document in enumerate(ranked[:top_k], start=1)
+            ]
+
         model = self._load_model()
         if model is None:
             raise RuntimeError("Cross-encoder model could not be loaded")

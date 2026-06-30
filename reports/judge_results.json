@@ -7,7 +7,7 @@
     "winner_pass2": "A",
     "final_winner": "A",
     "reasoning_pass1": "Answer A cung cấp thông tin chính xác và đầy đủ về số ngày phép theo chính sách hiện hành, trong khi Answer B đưa ra thông tin không chính xác.",
-    "reasoning_pass2": "Answer B cung cấp thông tin chính xác hơn về số ngày phép năm theo chính sách hiện hành, trong khi Answer A chỉ đưa ra thông tin chung mà không cập nhật theo năm.",
+    "reasoning_pass2": "Answer B cung cấp thông tin chính xác hơn về số ngày phép năm theo chính sách mới, trong khi Answer A chỉ đề cập đến quy định cũ.",
     "position_consistent": true,
     "scores_pass1": {
       "A": 1.0,
@@ -63,7 +63,7 @@
       "winner_pass1": "A",
       "winner_pass2": "A",
       "final_winner": "A",
-      "reasoning_pass1": "Answer A cung cấp thông tin chính xác và đầy đủ về số ngày nghỉ khi kết hôn, trong khi Answer B không cung cấp thông tin nào.",
+      "reasoning_pass1": "Answer A cung cấp thông tin chính xác về số ngày nghỉ có lương khi kết hôn, trong khi Answer B không cung cấp thông tin nào.",
       "reasoning_pass2": "Answer B cung cấp thông tin chính xác và đầy đủ về số ngày nghỉ khi kết hôn, trong khi Answer A không cung cấp thông tin nào.",
       "position_consistent": true,
       "scores_pass1": {
@@ -139,8 +139,8 @@
       "winner_pass1": "A",
       "winner_pass2": "A",
       "final_winner": "A",
-      "reasoning_pass1": "Câu trả lời A chính xác và đầy đủ, nêu rõ lý do hoàn trả 25 triệu do chưa đủ 1 năm cam kết. Câu trả lời B không cung cấp thông tin hữu ích.",
-      "reasoning_pass2": "Answer B cung cấp thông tin chính xác về việc hoàn trả 25 triệu do chưa đủ thời gian cam kết, trong khi Answer A không đưa ra thông tin nào.",
+      "reasoning_pass1": "Câu trả lời A chính xác và đầy đủ, nêu rõ lý do hoàn trả 25 triệu do chưa đủ 1 năm cam kết. Câu trả lời B không cung cấp thông tin nào hữu ích.",
+      "reasoning_pass2": "Answer B cung cấp thông tin chính xác về việc hoàn trả 25 triệu do chưa đủ 1 năm cam kết, trong khi Answer A không đưa ra thông tin nào.",
       "position_consistent": true,
       "scores_pass1": {
         "A": 1.0,

@@ -1,0 +1,138 @@
+{
+  "total_questions": 50,
+  "per_distribution": {
+    "factual": {
+      "count": 20,
+      "faithfulness": 0.829125,
+      "answer_relevancy": 0.6333949999999999,
+      "context_precision": 0.27441499999999996,
+      "context_recall": 0.8725799999999999,
+      "avg_score": 0.6523787499999998
+    },
+    "multi_hop": {
+      "count": 20,
+      "faithfulness": 0.5988249999999999,
+      "answer_relevancy": 0.4557300000000001,
+      "context_precision": 0.19175499999999998,
+      "context_recall": 0.58822,
+      "avg_score": 0.45863250000000005
+    },
+    "adversarial": {
+      "count": 10,
+      "faithfulness": 0.58999,
+      "answer_relevancy": 0.2669,
+      "context_precision": 0.19657000000000002,
+      "context_recall": 0.45416999999999996,
+      "avg_score": 0.3769075
+    }
+  },
+  "failure_clusters": {
+    "matrix": {
+      "faithfulness": {
+        "factual": 2,
+        "multi_hop": 2,
+        "adversarial": 1
+      },
+      "context_recall": {
+        "factual": 0,
+        "multi_hop": 0,
+        "adversarial": 0
+      },
+      "context_precision": {
+        "factual": 17,
+        "multi_hop": 12,
+        "adversarial": 4
+      },
+      "answer_relevancy": {
+        "factual": 1,
+        "multi_hop": 6,
+        "adversarial": 5
+      }
+    },
+    "dominant_failure_distribution": "factual",
+    "dominant_failure_metric": "context_precision",
+    "insight": "Distribution 'factual' có nhiều failure nhất trong bottom/error profile. Metric 'context_precision' là điểm yếu chủ đạo. Gợi ý cải thiện: Add reranking or metadata filter."
+  },
+  "bottom_10": [
+    {
+      "rank": 1,
+      "question_id": 40,
+      "distribution": "multi_hop",
+      "question": "Nhân viên thử việc tháng thứ 3 phát hiện vi phạm bảo mật. Họ nên và không nên làm gì theo chính sách?",
+      "avg_score": 0.0283,
+      "worst_metric": "faithfulness"
+    },
+    {
+      "rank": 2,
+      "question_id": 37,
+      "distribution": "multi_hop",
+      "question": "Nhân viên tự ý xóa malware khỏi máy và chia sẻ thông tin sự cố này trên Slack nội bộ. Vi phạm những chính sách nào cụ thể?",
+      "avg_score": 0.0586,
+      "worst_metric": "faithfulness"
+    },
+    {
+      "rank": 3,
+      "question_id": 18,
+      "distribution": "factual",
+      "question": "Cơ cấu điểm đánh giá hiệu suất gồm những thành phần nào và tỷ lệ ra sao?",
+      "avg_score": 0.093,
+      "worst_metric": "faithfulness"
+    },
+    {
+      "rank": 4,
+      "question_id": 6,
+      "distribution": "factual",
+      "question": "Thông tin lương thuộc cấp độ phân loại dữ liệu nào?",
+      "avg_score": 0.1254,
+      "worst_metric": "faithfulness"
+    },
+    {
+      "rank": 5,
+      "question_id": 44,
+      "distribution": "adversarial",
+      "question": "Bao lâu phải đổi mật khẩu một lần?",
+      "avg_score": 0.1493,
+      "worst_metric": "answer_relevancy"
+    },
+    {
+      "rank": 6,
+      "question_id": 41,
+      "distribution": "adversarial",
+      "question": "Nhân viên được nghỉ bao nhiêu ngày phép năm?",
+      "avg_score": 0.1696,
+      "worst_metric": "answer_relevancy"
+    },
+    {
+      "rank": 7,
+      "question_id": 43,
+      "distribution": "adversarial",
+      "question": "Mật khẩu phải có tối thiểu bao nhiêu ký tự?",
+      "avg_score": 0.1724,
+      "worst_metric": "answer_relevancy"
+    },
+    {
+      "rank": 8,
+      "question_id": 22,
+      "distribution": "multi_hop",
+      "question": "Nếu cần mua một chiếc laptop 30 triệu cho nhân viên mới, ai phê duyệt và cần gì từ phòng CNTT?",
+      "avg_score": 0.1821,
+      "worst_metric": "answer_relevancy"
+    },
+    {
+      "rank": 9,
+      "question_id": 33,
+      "distribution": "multi_hop",
+      "question": "Nhân viên Manager có thâm niên 12 năm: tổng phụ cấp hàng tháng và số ngày phép năm theo v2024 là bao nhiêu?",
+      "avg_score": 0.1848,
+      "worst_metric": "answer_relevancy"
+    },
+    {
+      "rank": 10,
+      "question_id": 25,
+      "distribution": "multi_hop",
+      "question": "Lương thử việc của nhân viên Junior mức cao nhất là bao nhiêu?",
+      "avg_score": 0.2111,
+      "worst_metric": "answer_relevancy"
+    }
+  ]
+}

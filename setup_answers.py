@@ -85,7 +85,7 @@ def run_query(q: str, search, reranker, top_k: int) -> tuple[str, list[str]]:
     if OPENAI_API_KEY and contexts:
         try:
             from openai import OpenAI
-            client = OpenAI()
+            client = OpenAI(timeout=20.0, max_retries=0)
             ctx = "\n\n".join(contexts)
             resp = client.chat.completions.create(
                 model="gpt-4o-mini",

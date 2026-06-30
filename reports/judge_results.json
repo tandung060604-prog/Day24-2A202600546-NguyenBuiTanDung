@@ -1,0 +1,155 @@
+{
+  "demo_swap": {
+    "question": "Nhân viên được nghỉ bao nhiêu ngày phép năm?",
+    "answer_a": "Nhân viên được nghỉ 15 ngày phép năm theo chính sách v2024 hiện hành.",
+    "answer_b": "Theo quy định, nhân viên có 12 ngày phép hàng năm.",
+    "winner_pass1": "A",
+    "winner_pass2": "A",
+    "final_winner": "A",
+    "reasoning_pass1": "Answer A cung cấp thông tin chính xác và đầy đủ về số ngày phép theo chính sách hiện hành, trong khi Answer B đưa ra thông tin không chính xác.",
+    "reasoning_pass2": "Answer B cung cấp thông tin chính xác hơn về số ngày phép năm theo chính sách hiện hành, trong khi Answer A chỉ đưa ra thông tin chung mà không cập nhật theo năm.",
+    "position_consistent": true,
+    "scores_pass1": {
+      "A": 1.0,
+      "B": 0.0
+    },
+    "scores_pass2": {
+      "A": 1.0,
+      "B": 0.6
+    }
+  },
+  "human_labels": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "judge_labels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "cohen_kappa": 0.285714,
+  "bias_report": {
+    "total_judged": 5,
+    "position_bias_rate": 0.0,
+    "position_bias_count": 0,
+    "verbosity_bias": 0.8,
+    "verbosity_details": {
+      "a_wins_a_longer": 4,
+      "b_wins_b_longer": 0,
+      "total_decisive": 5
+    },
+    "interpretation": "Position bias thấp; judge tương đối ổn định trên sample này."
+  },
+  "sample_pairwise": [
+    {
+      "question": "Nhân viên được nghỉ bao nhiêu ngày khi kết hôn?",
+      "answer_a": "Nhân viên được nghỉ 3 ngày làm việc có lương khi kết hôn.",
+      "answer_b": "Không tìm thấy thông tin phù hợp.",
+      "winner_pass1": "A",
+      "winner_pass2": "A",
+      "final_winner": "A",
+      "reasoning_pass1": "Answer A cung cấp thông tin chính xác và đầy đủ về số ngày nghỉ khi kết hôn, trong khi Answer B không cung cấp thông tin nào.",
+      "reasoning_pass2": "Answer B cung cấp thông tin chính xác và đầy đủ về số ngày nghỉ khi kết hôn, trong khi Answer A không cung cấp thông tin nào.",
+      "position_consistent": true,
+      "scores_pass1": {
+        "A": 1.0,
+        "B": 0.0
+      },
+      "scores_pass2": {
+        "A": 1.0,
+        "B": 0.0
+      }
+    },
+    {
+      "question": "Muốn mua thiết bị trị giá 55 triệu cần ai phê duyệt?",
+      "answer_a": "Cần Giám đốc phòng ban phê duyệt.",
+      "answer_b": "Không tìm thấy thông tin phù hợp.",
+      "winner_pass1": "A",
+      "winner_pass2": "A",
+      "final_winner": "A",
+      "reasoning_pass1": "Answer A cung cấp thông tin chính xác về người cần phê duyệt, trong khi Answer B không cung cấp thông tin nào.",
+      "reasoning_pass2": "Answer B cung cấp thông tin cụ thể về người cần phê duyệt, trong khi Answer A không cung cấp thông tin nào.",
+      "position_consistent": true,
+      "scores_pass1": {
+        "A": 1.0,
+        "B": 0.0
+      },
+      "scores_pass2": {
+        "A": 1.0,
+        "B": 0.0
+      }
+    },
+    {
+      "question": "Thưởng Tết tối thiểu cho nhân viên chính thức có từ 6 tháng trở lên là bao nhiêu?",
+      "answer_a": "Nhân viên được thưởng Tết tối thiểu 1 tháng lương.",
+      "answer_b": "Không tìm thấy thông tin phù hợp.",
+      "winner_pass1": "A",
+      "winner_pass2": "A",
+      "final_winner": "A",
+      "reasoning_pass1": "Answer A cung cấp thông tin chính xác về mức thưởng Tết tối thiểu cho nhân viên, trong khi Answer B không cung cấp thông tin nào.",
+      "reasoning_pass2": "Answer B cung cấp thông tin cụ thể về mức thưởng Tết tối thiểu cho nhân viên, trong khi Answer A không đưa ra thông tin nào.",
+      "position_consistent": true,
+      "scores_pass1": {
+        "A": 1.0,
+        "B": 0.0
+      },
+      "scores_pass2": {
+        "A": 1.0,
+        "B": 0.0
+      }
+    },
+    {
+      "question": "Một nhân viên Senior có 9 năm thâm niên được nghỉ bao nhiêu ngày phép năm và lương trong khoảng nào?",
+      "answer_a": "Được nghỉ 18 ngày phép (15 cơ bản + 3 thâm niên). Lương Senior từ 20 đến 35 triệu.",
+      "answer_b": "Không tìm thấy thông tin phù hợp.",
+      "winner_pass1": "A",
+      "winner_pass2": "A",
+      "final_winner": "A",
+      "reasoning_pass1": "Answer A cung cấp thông tin chính xác về số ngày phép và khoảng lương cho nhân viên Senior, trong khi Answer B không cung cấp thông tin nào.",
+      "reasoning_pass2": "Answer B cung cấp thông tin chính xác về số ngày phép và khoảng lương cho nhân viên Senior, trong khi Answer A không cung cấp thông tin nào.",
+      "position_consistent": true,
+      "scores_pass1": {
+        "A": 1.0,
+        "B": 0.0
+      },
+      "scores_pass2": {
+        "A": 1.0,
+        "B": 0.0
+      }
+    },
+    {
+      "question": "Nhân viên được tài trợ khóa học 25 triệu, nghỉ việc sau 8 tháng. Phải hoàn trả bao nhiêu?",
+      "answer_a": "Hoàn trả 25 triệu vì chưa đủ 1 năm cam kết.",
+      "answer_b": "Không tìm thấy thông tin phù hợp.",
+      "winner_pass1": "A",
+      "winner_pass2": "A",
+      "final_winner": "A",
+      "reasoning_pass1": "Câu trả lời A chính xác và đầy đủ, nêu rõ lý do hoàn trả 25 triệu do chưa đủ 1 năm cam kết. Câu trả lời B không cung cấp thông tin hữu ích.",
+      "reasoning_pass2": "Answer B cung cấp thông tin chính xác về việc hoàn trả 25 triệu do chưa đủ thời gian cam kết, trong khi Answer A không đưa ra thông tin nào.",
+      "position_consistent": true,
+      "scores_pass1": {
+        "A": 1.0,
+        "B": 0.0
+      },
+      "scores_pass2": {
+        "A": 1.0,
+        "B": 0.0
+      }
+    }
+  ]
+}
